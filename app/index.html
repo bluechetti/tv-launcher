@@ -32,26 +32,19 @@
   .tile.focus { transform: translateY(-14px) scale(1.14);
     box-shadow:0 34px 60px rgba(0,0,0,.55), 0 0 0 6px rgba(255,255,255,.9); z-index:2; }
   .tile.focus .name { opacity:1; }
-  #hint { position:absolute; bottom:44px; left:0; right:0; text-align:center; font-size:24px; opacity:.45; }
-</style>
+  </style>
 </head>
 <body>
 <div id="title">My Launcher</div>
 <div id="status"><div id="clock"></div><div id="date"></div></div>
 <div id="rows"></div>
-<div id="hint">Arrows to move · OK to open</div>
 <script>
 // Edit this list to change the tiles. Keep personal addresses out: this repo is public.
 // c = two gradient colours for the tile.
 var APPS = [
   { name: "YouTube",  icon: "▶️", url: "https://www.youtube.com/tv",         c: ["#ff5f6d", "#c4172b"] },
-  { name: "Jellyfin", icon: "🎞️", url: "http://jellyfin.local:8096",         c: ["#8e6bff", "#4b2bd1"] },
   { name: "Weather",  icon: "⛅", url: "https://wttr.in/",                    c: ["#4fc3ff", "#1b6fe0"] },
-  { name: "Search",   icon: "🔎", url: "https://duckduckgo.com/",             c: ["#ffb347", "#e8590c"] },
-  { name: "News",     icon: "📰", url: "https://news.ycombinator.com/",       c: ["#9aa5b8", "#4a5568"] },
-  { name: "Music",    icon: "🎵", url: "https://music.youtube.com/",          c: ["#ff7eb3", "#d6246e"] },
-  { name: "Maps",     icon: "🗺️", url: "https://www.openstreetmap.org/",      c: ["#5be3a1", "#12a46b"] },
-  { name: "Notes",    icon: "📝", url: "https://example.com/",                c: ["#ffe27a", "#e0a800"] }
+  { name: "Music",    icon: "🎵", url: "https://music.youtube.com/",          c: ["#ff7eb3", "#d6246e"] }
 ];
 var COLS = 6, index = 0;
 var rowsEl = document.getElementById("rows"), tiles = [];
