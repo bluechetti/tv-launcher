@@ -1,6 +1,6 @@
 {
   "name": "tv-launcher",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A simple remote-friendly launcher for Samsung TVs, run through TizenBrew.",
   "packageType": "app",
   "appName": "My Launcher",

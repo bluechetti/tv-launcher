@@ -43,7 +43,6 @@
 // c = two gradient colours for the tile.
 var APPS = [
   { name: "YouTube",  icon: "▶️", url: "https://www.youtube.com/tv",         c: ["#ff5f6d", "#c4172b"] },
-  { name: "Weather",  icon: "⛅", url: "https://wttr.in/",                    c: ["#4fc3ff", "#1b6fe0"] },
   { name: "Music",    icon: "🎵", url: "https://music.youtube.com/",          c: ["#ff7eb3", "#d6246e"] }
 ];
 var COLS = 6, index = 0;
@@ -62,11 +61,13 @@ APPS.forEach(function (a, i) {
   tiles.push(t);
 });
 
+var SAVED = "launcher.focus";
 function focus(i) {
   if (i < 0 || i >= tiles.length) return;
   tiles[index].classList.remove("focus");
   index = i;
   tiles[index].classList.add("focus");
+  try { localStorage.setItem(SAVED, String(index)); } catch (e) {}
 }
 document.addEventListener("keydown", function (e) {
   switch (e.keyCode) {
@@ -74,7 +75,7 @@ document.addEventListener("keydown", function (e) {
     case 39: focus(index + 1); break;
     case 38: focus(index - COLS); break;
     case 40: focus(index + COLS); break;
-    case 13: window.location.href = APPS[index].url; break;
+    case 13: window.location.assign(APPS[index].url); break;   // assign keeps history, so Back returns here
   }
 });
 function tick() {
@@ -83,7 +84,9 @@ function tick() {
   document.getElementById("date").textContent = d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
 }
 tick(); setInterval(tick, 20000);
-focus(0);
+var start = 0;
+try { start = parseInt(localStorage.getItem(SAVED), 10) || 0; } catch (e) {}
+focus(start < tiles.length ? start : 0);   // come back to the tile you left from
 </script>
 </body>
 </html>
